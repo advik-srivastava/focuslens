@@ -1,0 +1,4 @@
+<resources>
+    <string name="shorts_service">FocusLens Shorts counting</string>
+    <string name="shorts_about">Estimates how many YouTube Shorts were swiped. It receives events only from the YouTube app, and checks only whether the Shorts player is open and when it moves to another Short. It never reads titles, comments, searches, messages or typing.</string>
+</resources>

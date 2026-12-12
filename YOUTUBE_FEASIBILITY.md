@@ -29,6 +29,7 @@ Existing apps use this route to recognise the Shorts player: [Shorts Blocker](ht
 
 ## Risks
 
+- **Play Protect** blocked version 1.0.0 on a real phone because of this permission. Shorts counting is now a separate edition, installed over USB.
 - **YouTube updates** can break it without warning.
 - **Android Advanced Protection**: reporting on Android 17 betas says apps that are not accessibility tools are blocked from this API when the mode is on ([Android Authority](https://www.androidauthority.com/android-17-beta-2-advanced-protection-mode-accessibility-apps-3648860)). FocusLens is not an accessibility tool and will not claim to be one.
 - **Sideloading**: Android may require "Allow restricted settings" before the permission can be turned on. Check on the actual phone.

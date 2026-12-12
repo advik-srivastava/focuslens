@@ -5,6 +5,7 @@ import com.crazifiedstudios.focuslens.data.Export
 import com.crazifiedstudios.focuslens.data.Fmt
 import com.crazifiedstudios.focuslens.data.Names
 import com.crazifiedstudios.focuslens.domain.*
+import com.crazifiedstudios.focuslens.system.SHORTS
 import com.crazifiedstudios.focuslens.system.Updates
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -22,8 +23,11 @@ import java.time.ZoneId
 @Config(sdk = [36], application = android.app.Application::class)
 class UpdateAndExportTest {
     private val hash = "a".repeat(64)
+    private val names = listOf("FocusLens-1.2.0.apk", "FocusLens-with-Shorts-1.2.0.apk")
+    private val mine = names[if (SHORTS) 1 else 0]
+    private val other = names[if (SHORTS) 0 else 1]
     private fun release(url: String, digest: String) =
-        """{"tag_name":"v1.2.0","body":"Notes","assets":[{"name":"notes.txt"},{"name":"FocusLens.apk","browser_download_url":"$url","digest":"$digest","size":5}]}"""
+        """{"tag_name":"v1.2.0","body":"Notes","assets":[{"name":"notes.txt"},{"name":"$other"},{"name":"$mine","browser_download_url":"$url","digest":"$digest","size":5}]}"""
 
     private val good = "https://github.com/${BuildConfig.UPDATE_REPO}/releases/download/v1.2.0/FocusLens.apk"
 
@@ -32,6 +36,10 @@ class UpdateAndExportTest {
         assertNull(Updates.parse(release("https://example.com/FocusLens.apk", "sha256:$hash")))
         assertNull(Updates.parse(release(good, "")))
         assertNull(Updates.parse("""{"tag_name":"v1.2.0","assets":[]}"""))
+    }
+
+    @Test fun offersOnlyItsOwnEdition() {
+        assertNull(Updates.parse("""{"tag_name":"v1.2.0","assets":[{"name":"$other","browser_download_url":"$good","digest":"sha256:$hash","size":5}]}"""))
     }
 
     @Test fun comparesVersionsAsNumbers() {

@@ -1,5 +1,6 @@
 package com.crazifiedstudios.focuslens
 
+import com.crazifiedstudios.focuslens.system.SHORTS
 import android.app.Application
 import android.content.Context
 import androidx.work.Constraints
@@ -40,9 +41,9 @@ class App : Application() {
 
     /** Reads new records. False when Usage Access is off. */
     suspend fun collect(): Boolean {
-        ShortsService.touch()
+        if (SHORTS) ShortsService.touch()
         val ok = collector.collect()
-        noteShorts()
+        if (SHORTS) noteShorts()
         return ok
     }
 

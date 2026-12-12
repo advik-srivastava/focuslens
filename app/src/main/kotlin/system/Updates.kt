@@ -113,7 +113,11 @@ class Updates(private val context: Context) {
         fun parse(json: String): Release? {
             val o = JSONObject(json)
             val assets = o.getJSONArray("assets")
-            val apk = (0 until assets.length()).map(assets::getJSONObject).firstOrNull { it.getString("name").endsWith(".apk") } ?: return null
+            val apk = (0 until assets.length()).map(assets::getJSONObject).firstOrNull {
+                // Each edition updates to its own kind, so Shorts counting never appears or disappears by itself.
+                val name = it.getString("name")
+                name.endsWith(".apk") && name.contains("with-Shorts") == SHORTS
+            } ?: return null
             val url = apk.getString("browser_download_url")
             val digest = apk.optString("digest")
             // Without a checksum the file can't be verified, so it isn't offered.

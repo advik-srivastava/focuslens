@@ -1,5 +1,6 @@
 package com.crazifiedstudios.focuslens
 
+import com.crazifiedstudios.focuslens.system.SHORTS
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -133,8 +134,8 @@ class ScreensTest {
         scrollTo("Last updated"); shot("02-overview-apps")
         tap("Most used"); shot("03-sort"); tap("Most opened")
         tab("Week"); shot("04-week")
-        tab("Overview"); tap("YouTube"); see("How Shorts"); shot("05-youtube"); checkTargets("youtube")
-        scrollTo("How Shorts"); shot("06-youtube-sessions"); back()
+        tab("Overview"); tap("YouTube"); see(if (SHORTS) "How Shorts" else "Sessions"); shot("05-youtube"); checkTargets("youtube")
+        scrollTo(if (SHORTS) "How Shorts" else "Last used"); shot("06-youtube-sessions"); back()
         tap("Gaming"); see("Games played"); shot("07-gaming")
         scrollTo("Sessions"); back()
         tab("Activity"); shot("08-activity"); checkTargets("activity")
@@ -170,7 +171,7 @@ class ScreensTest {
             "Keep records for" to "deleted from this phone", "Storage used" to "stored on this phone", "Delete records" to "cannot be recovered", "Time format" to "24-hour",
             "Tracking health" to "Known gaps", "Shorts counting" to "official Shorts counter", "Software update" to "Check for updates", "Privacy" to "never sends usage records",
             "What FocusLens can’t measure" to "floating window", "Open-source licenses" to "Apache",
-        ).forEachIndexed { i, (page, text) ->
+        ).filter { SHORTS || it.first != "Shorts counting" }.forEachIndexed { i, (page, text) ->
             tap(page); see(text); checkTargets(page); shot("2${('a' + i)}-${page.filter(Char::isLetter)}"); back()
         }
         tap("App categories"); tap("Roblox"); tap("Education"); see("Education")

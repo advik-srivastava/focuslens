@@ -2,7 +2,7 @@
 
 ## Automated
 
-Run `./gradlew :app:testDebugUnitTest :app:lintRelease`.
+Run `./gradlew :app:testStandardDebugUnitTest :app:testShortsDebugUnitTest :app:lintStandardRelease`.
 
 | Suite | Covers |
 |---|---|
@@ -18,13 +18,14 @@ Run `./gradlew :app:testDebugUnitTest :app:lintRelease`.
 
 | # | Check | Expected |
 |---|---|---|
+| 0 | Open the standard APK from a chat app | Installs. Play Protect may offer a scan, but does not block |
 | 1 | Install, then go through setup | Every step opens the right Android page and shows as done when you return |
 | 2 | Use one app for 10 minutes by stopwatch | Within a few seconds of 10 minutes |
 | 3 | Lock the phone mid-app for 5 minutes | Those 5 minutes are "Screen off" |
 | 4 | Restart mid-app | Session ends; nothing runs across the restart |
 | 5 | Leave FocusLens closed overnight | Yesterday is complete the next day |
 | 6 | Use split screen for 5 minutes | Each app gets 5 minutes; the total gets 5, not 10 |
-| 7 | Turn on Shorts counting, swipe exactly 50 Shorts | Note the count. Repeat three times |
+| 7 | Shorts edition: turn on Shorts counting, swipe exactly 50 Shorts | Note the count. Repeat three times |
 | 8 | Let one Short replay five times | Count does not rise |
 | 9 | Play a normal video and open comments | No Shorts counted |
 | 10 | Compare a full day with Android's own Digital Wellbeing | Close. Rules differ slightly |

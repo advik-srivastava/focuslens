@@ -1,5 +1,6 @@
 package com.crazifiedstudios.focuslens.system
 
+import com.crazifiedstudios.focuslens.BuildConfig
 import android.accessibilityservice.AccessibilityService
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
@@ -14,6 +15,9 @@ import com.crazifiedstudios.focuslens.data.ShortsRow
 import com.crazifiedstudios.focuslens.domain.ShortsCounter
 import com.crazifiedstudios.focuslens.domain.YOUTUBE
 import kotlinx.coroutines.launch
+
+/** True in the edition that can count Shorts. The standard edition has no accessibility service at all. */
+const val SHORTS = BuildConfig.SHORTS
 
 /**
  * Estimates Shorts swipes. Android only sends this service events from YouTube (see res/xml/shorts_service.xml).

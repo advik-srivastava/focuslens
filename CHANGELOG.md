@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (12 December 2026)
+
+- Fixed: Google Play Protect blocked installation with "App blocked to protect your device". The cause was the Accessibility permission used only for Shorts counting. The standard app no longer contains it.
+- Shorts counting moved to a separate edition, installed from a computer.
+- Each edition updates only to its own kind.
+
 ## 1.0.0 (12 December 2026)
 
 First release.

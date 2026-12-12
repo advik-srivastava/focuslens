@@ -1,5 +1,6 @@
 package com.crazifiedstudios.focuslens.ui
 
+import com.crazifiedstudios.focuslens.system.SHORTS
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -62,9 +63,9 @@ fun SettingsHome(m: Model, r: Ready, go: Go) {
         Note(if (m.unlocked) "Unlocked until you leave Settings." else "Changes to settings need the parent PIN.")
         Heading("Tracking")
         Group {
-            row("Tracking health", if (!access.usage) "Access off" else if (!access.shorts || !access.background) "Limited" else "Good", onClick = open("health"))
+            row("Tracking health", if (!access.usage) "Access off" else if ((SHORTS && !access.shorts) || !access.background) "Limited" else "Good", onClick = open("health"))
             row("Usage Access", if (access.usage) "On" else "Off", onClick = open("access"))
-            row("Shorts counting", if (access.shorts) "On, estimated" else "Off", onClick = open("shorts"))
+            if (SHORTS) row("Shorts counting", if (access.shorts) "On, estimated" else "Off", onClick = open("shorts"))
             row("Run in background", if (access.background) "On" else "Off", onClick = open("background"))
             row("Import history", onClick = open("import"))
             row("Refresh now", if (r.now > 0) f.time(r.now) else "", tint = Tokens::accent) { m.refresh(tell = true) }
@@ -200,7 +201,7 @@ fun SettingsPage(page: String, m: Model, r: Ready, go: Go) {
             var ask by remember { mutableStateOf<String?>(null) }
             Group {
                 row("Older than 30 days", tint = Tokens::bad) { ask = "old" }
-                row("Shorts counts only", tint = Tokens::bad) { ask = "shorts" }
+                if (SHORTS) row("Shorts counts only", tint = Tokens::bad) { ask = "shorts" }
                 row("All records", tint = Tokens::bad) { ask = "all" }
             }
             Note("Deleted records cannot be recovered. Export a copy first if you may need them.")
@@ -226,7 +227,7 @@ fun SettingsPage(page: String, m: Model, r: Ready, go: Go) {
         "update" -> Update(m, r, go)
         "privacy" -> SubPage("Privacy", go.back) {
             Text("What is recorded", Modifier.padding(start = 4.dp, bottom = 8.dp), colors.ink, style = Type.section)
-            Bullets("Which app was on screen, and when.", "When the screen turned on or off, was locked or unlocked, and when the phone restarted.", "Shorts swipes, only if you turn that on.")
+            Bullets("Which app was on screen, and when.", "When the screen turned on or off, was locked or unlocked, and when the phone restarted.", *(if (SHORTS) arrayOf("Shorts swipes, only if you turn that on.") else emptyArray()))
             Heading("What is never recorded")
             Bullets("Messages, passwords, searches or typing.", "Camera, microphone, location or screenshots.", "Google account details.")
             Heading("Where it stays")
@@ -242,7 +243,7 @@ fun SettingsPage(page: String, m: Model, r: Ready, go: Go) {
                 "YouTube in a browser. That time counts as the browser.",
                 "Other devices, other Android users, or a private space.",
                 "Whether a YouTube video was educational.",
-                "The full Shorts count. Swipes are estimated.",
+                if (SHORTS) "The full Shorts count. Swipes are estimated." else "How many Shorts were watched. This edition counts all YouTube time together.",
                 "Video playing in a small floating window, or sound playing with the screen off.",
             )
             Heading("How time is counted")
@@ -291,12 +292,12 @@ private fun Health(m: Model, r: Ready, go: Go, a: Access) = SubPage("Tracking he
     fun at(t: Long) = m.repo.dateOf(t).let { if (it == r.today) "Today, ${f.time(t)}" else "${f.short(it)}, ${f.time(t)}" }
     val late = System.currentTimeMillis() - r.now > 6 * Collector.HOUR
     Group {
-        listOf(
+        listOfNotNull(
             Triple("Usage Access", if (a.usage) "On" else "Off", if (a.usage) good else bad),
             Triple("Records on this phone", if (i.sessions > 0) "Good" else "Empty", if (i.sessions > 0) good else warn),
             Triple("Last collection", if (r.now > 0) at(r.now) else "Not yet", if (!a.usage) bad else if (late) warn else good),
             Triple("Run in background", if (a.background) "Allowed" else "May be delayed", if (a.background) good else warn),
-            Triple("Shorts counting", if (!a.shorts) "Off" else if (ShortsService.proven) "On, estimated" else "Waiting to see a Short", warn),
+            Triple("Shorts counting", if (!a.shorts) "Off" else if (ShortsService.proven) "On, estimated" else "Waiting to see a Short", warn).takeIf { SHORTS },
         ).forEach { (l, v, c) -> row(l, v, lead = { Dot(c) }) }
     }
     AccessBanner(m, r)
@@ -305,7 +306,7 @@ private fun Health(m: Model, r: Ready, go: Go, a: Access) = SubPage("Tracking he
         Group {
             i.totalsFrom?.let { row("Daily totals from", f.short(java.time.LocalDate.ofEpochDay(it))) }
             i.sessionsFrom?.let { row("Sessions from", f.short(m.repo.dateOf(it))) }
-            row("Shorts counts from", i.shortsFrom?.let { f.short(m.repo.dateOf(it)) } ?: "Not available")
+            if (SHORTS) row("Shorts counts from", i.shortsFrom?.let { f.short(m.repo.dateOf(it)) } ?: "Not available")
         }
     }
     Heading("Known gaps")
@@ -331,7 +332,7 @@ private fun Import(m: Model, r: Ready, go: Go) = SubPage("Import history", go.ba
     Group {
         row("App usage", if (phone?.earliest != null) "Imported" else "Nothing to import")
         phone?.earliest?.let { row("Going back to", r.fmt.short(m.repo.dateOf(it))) }
-        row("Earlier Shorts counts", "Unavailable")
+        if (SHORTS) row("Earlier Shorts counts", "Unavailable")
     }
     Heading("From YouTube")
     Words(

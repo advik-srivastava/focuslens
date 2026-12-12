@@ -40,6 +40,7 @@ class Phone(private val context: Context, private val source: UsageSource) {
     )
 
     private fun shortsOn(): Boolean {
+        if (!SHORTS) return false
         val want = ComponentName(context, ShortsService::class.java)
         return Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
             .split(':').any { ComponentName.unflattenFromString(it) == want }

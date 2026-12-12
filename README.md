@@ -14,18 +14,25 @@ Made with ❤️ by [Crazified Studios](https://crazifiedstudios.com)
 
 ## Install
 
-1. On the phone, open the [latest release](https://github.com/advik-srivastava/focuslens/releases/latest) and download the `.apk` file.
+1. On the phone, open the [latest release](https://github.com/advik-srivastava/focuslens/releases/latest) and download **`FocusLens-1.0.1.apk`**.
 2. Open the file. Android asks to allow installs from your browser or file app. Allow it, then tap **Install**.
 3. Open FocusLens with the person who uses the phone, and follow the setup. It takes about three minutes.
 
 Needs Android 8 or later. Later versions appear in **Settings → Software update**.
 
-If Android says **Restricted setting** when you turn on Shorts counting: open App info for FocusLens, tap **⋮**, then **Allow restricted settings**, and try again.
+### Which file?
+
+| File | For | Shorts counting | Install by |
+|---|---|---|---|
+| `FocusLens-1.0.1.apk` | Everyone | No. All YouTube time is counted together | Opening it on the phone |
+| `FocusLens-with-Shorts-1.0.1.apk` | Families who want the Shorts estimate | Yes | USB from a computer. See [Build instructions](BUILD_INSTRUCTIONS.md#install-the-shorts-edition) |
+
+Counting Shorts needs Android's Accessibility permission. In some countries, Google Play Protect blocks any app with that permission when it is opened from a browser, chat app or file manager. The standard file does not contain it.
 
 ## Good to know
 
 - Write down the recovery code at setup. It is shown once and can only be replaced, not shown again.
-- Shorts counts are estimates and can stop working after a YouTube update. FocusLens then shows "Not available", never zero.
+- In the Shorts edition, counts are estimates and can stop working after a YouTube update. FocusLens then shows "Not available", never zero.
 - This is the first release. Automated tests pass, but it has **not yet been tested on a physical phone**. See [Test results](TEST_RESULTS.md).
 
 ## Documents

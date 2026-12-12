@@ -10,6 +10,7 @@
 
 ## YouTube Shorts
 
+- The standard edition does not count Shorts. Everything below is about the Shorts edition.
 - Android has no official Shorts counter. FocusLens recognises a part of YouTube's screen by an internal name that YouTube can change at any time.
 - **This has not yet been confirmed on a real phone.** If the name is not found, FocusLens shows "Not available".
 - Counting covers only the time after a parent turns it on.
@@ -31,5 +32,7 @@
 
 ## Updates
 
+- Play Protect decides what it allows and can change its rules. An app it has not seen before may also prompt a scan.
+- Google plans to require apps to come from [registered developers](https://developer.android.com/developer-verification) on certified phones, in more countries from 2027. FocusLens is not registered yet.
 - Updates need the internet and a parent to confirm. Android does not let apps like this update silently.
 - If the signing key is lost, updates cannot be installed over the current version.

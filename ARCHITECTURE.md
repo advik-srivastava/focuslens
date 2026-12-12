@@ -52,4 +52,4 @@ Settings and the hashed PIN are in DataStore. Both are excluded from Android's c
 
 - **PIN and recovery code:** PBKDF2 (60,000 rounds, random salt), then HMAC with a key held in Android Keystore. Five wrong tries start a five-minute wait that a clock change or restart cannot shorten.
 - **Updates:** the file must come from this repository, match the published SHA-256, have the same package name, a higher version and the same signing certificate. Android then asks for confirmation.
-- **Shorts service:** limited to the YouTube package in its configuration and again in code.
+- **Shorts service:** exists only in the `shorts` edition (`app/src/shorts`), limited to the YouTube package in its configuration and again in code.

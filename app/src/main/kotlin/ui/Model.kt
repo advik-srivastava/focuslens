@@ -1,5 +1,6 @@
 package com.crazifiedstudios.focuslens.ui
 
+import com.crazifiedstudios.focuslens.system.SHORTS
 import android.app.Application
 import android.content.Intent
 import android.net.Uri
@@ -102,12 +103,12 @@ class Model(application: Application) : AndroidViewModel(application) {
                 app.collector.exclusively { repo.dao.deleteBefore(Day.bounds(d, repo.zone()).first, d.toEpochDay()) }
             }
             "shorts" -> {
-                ShortsService.forget()
+                if (SHORTS) ShortsService.forget()
                 repo.dao.clearShorts()
                 repo.dao.clearCover()
             }
             else -> {
-                ShortsService.forget()
+                if (SHORTS) ShortsService.forget()
                 app.collector.exclusively { repo.deleteAll() }
             }
         }

@@ -6,7 +6,7 @@ FocusLens keeps usage records on the phone. It has no account, no server, no ana
 
 - Which app was on screen, and when.
 - When the screen turned on or off, was locked or unlocked, and when the phone restarted.
-- If a parent turns on Shorts counting: when the Shorts player was open and how often it moved to another Short.
+- Shorts edition only, if a parent turns on counting: when the Shorts player was open and how often it moved to another Short.
 - If a parent imports a YouTube history file: the titles, channels, links and times in that file.
 
 ## What is never recorded
@@ -23,7 +23,7 @@ FocusLens connects to GitHub only, to look for a new version and download it. No
 |---|---|---|
 | Usage Access | See which app was on screen | Yes |
 | Run in background | Stop the phone from delaying collection | Asked for in setup |
-| Accessibility | Count Shorts. Limited to the YouTube app | No |
+| Accessibility | Shorts edition only. Counts Shorts, limited to the YouTube app | No |
 | Device admin | Show a warning before FocusLens is removed | No |
 | Install unknown apps | Install FocusLens updates | No |
 | Internet | Check for updates | Can be turned off in the app |

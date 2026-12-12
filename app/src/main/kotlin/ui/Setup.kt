@@ -1,5 +1,6 @@
 package com.crazifiedstudios.focuslens.ui
 
+import com.crazifiedstudios.focuslens.system.SHORTS
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -82,14 +83,14 @@ private fun Permissions(m: Model, access: Access, context: android.content.Conte
     val phone = m.app.phone
     var open by rememberSaveable { mutableIntStateOf(-1) }
     val steps = remember {
-        listOf(
+        listOfNotNull(
             Step("Usage Access", "Lets FocusLens read which app was open, and when.", listOf("Find FocusLens in the list", "Turn on Permit usage access"), "Required", { it.usage }, phone::usageIntents),
             Step("Run in background", "Stops the phone from closing FocusLens to save battery.", listOf("Tap Allow when Android asks"), "Required", { it.background }, phone::batteryIntents, "Open this phone’s battery settings" to phone::autostartIntents),
             Step(
                 "Shorts counting", "Estimates how many Shorts were swiped. It looks only at YouTube, never at titles, searches or typing.",
                 listOf("Tap Installed apps or Downloaded apps", "Tap FocusLens and turn it on", "If Android says “Restricted setting”, use the second button, tap ⋮, then Allow restricted settings"),
                 "Recommended", { it.shorts }, phone::shortsIntents, "Open App info" to phone::appInfoIntents,
-            ),
+            ).takeIf { SHORTS },
             Step("Uninstall warning", "Android warns before FocusLens can be removed. A full PIN lock can be added later in Settings.", listOf("Tap Activate on the next screen"), "Recommended", { it.protect != Protect.OFF }, phone::adminIntents),
         )
     }

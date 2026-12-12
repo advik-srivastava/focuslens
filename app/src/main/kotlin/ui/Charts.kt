@@ -1,5 +1,6 @@
 package com.crazifiedstudios.focuslens.ui
 
+import com.crazifiedstudios.focuslens.system.SHORTS
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -193,7 +194,8 @@ fun youtubeParts(): (Day) -> List<Part> {
     return { d ->
         val total = d.ms { it == YOUTUBE }
         val s = d.shortsIn()
-        if (s == null) listOf(Part(total, c.hatch, true))
+        if (!SHORTS) listOf(Part(total, c.youtube))
+        else if (s == null) listOf(Part(total, c.hatch, true))
         else listOf(Part(s.feedMs, c.youtube), Part(total - s.feedMs - s.unclassifiedMs, c.youtubeOther), Part(s.unclassifiedMs, c.hatch, true))
     }
 }

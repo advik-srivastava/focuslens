@@ -1,5 +1,6 @@
 package com.crazifiedstudios.focuslens.ui
 
+import com.crazifiedstudios.focuslens.system.SHORTS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -104,7 +105,7 @@ fun Overview(m: Model, r: Ready, go: Go) {
         TabHead("Screen Time") {
             val (text, tone) = when {
                 access?.usage == false -> "Access off" to colors.bad
-                access?.shorts == false || access?.background == false -> "Limited" to colors.warn
+                (SHORTS && access?.shorts == false) || access?.background == false -> "Limited" to colors.warn
                 else -> "Tracking on" to colors.good
             }
             Row(
@@ -139,7 +140,7 @@ fun Overview(m: Model, r: Ready, go: Go) {
         }
         val yt: @Composable (Modifier) -> Unit = { mod ->
             val s = p.shorts
-            Card("YouTube", r.fmt.dur(p.ms { it == YOUTUBE }), if (s == null) "Shorts count\nnot available" else "≈${s.swipes} Shorts\n${r.fmt.dur(s.feedMs)} in Shorts", mod, { AppIcon(YOUTUBE, "YouTube", 32.dp) }) {
+            Card("YouTube", r.fmt.dur(p.ms { it == YOUTUBE }), if (!SHORTS) "${plural(p.sessions { it == YOUTUBE }, "session")}\n${p.longest { it == YOUTUBE }?.let { r.fmt.dur(it.duration) } ?: "Unknown"} longest" else if (s == null) "Shorts count\nnot available" else "≈${s.swipes} Shorts\n${r.fmt.dur(s.feedMs)} in Shorts", mod, { AppIcon(YOUTUBE, "YouTube", 32.dp) }) {
                 go.usage(YOUTUBE, date, week)
             }
         }
@@ -247,13 +248,14 @@ fun UsageScreen(m: Model, r: Ready, go: Go, what: String, from: LocalDate, whole
         }
         val f = r.fmt
         val sel = (if (chosen) cur.firstOrNull { it.date == date && it.known } else null) ?: p.known.last()
-        val s = if (isYt) p.shorts else null
+        val shorts = isYt && SHORTS
+        val s = if (shorts) p.shorts else null
         Column(Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp, bottom = 16.dp)) {
             Text(f.dur(p.ms(match)), Modifier.padding(top = 2.dp, bottom = 6.dp), colors.ink, style = Type.big)
             Words(r.compare.week(cur, all.take(7), match))
             val tint = if (isGames) colors.game else groupColor(what, r)
             WeekChart(cur, r, sel.date, if (isYt) youtubeParts() else { d -> listOf(Part(d.ms(match = match), tint)) }) { day = it.toEpochDay(); chosen = true }
-            if (isYt) Legend(buildList {
+            if (shorts) Legend(buildList {
                 if (s != null) { add(Key("Shorts feed", colors.youtube)); add(Key("Other YouTube", colors.youtubeOther)) }
                 if (p.unclassifiedMs > 0) add(Key("Not classified", colors.hatch, true))
             })
@@ -262,7 +264,7 @@ fun UsageScreen(m: Model, r: Ready, go: Go, what: String, from: LocalDate, whole
         Facts(buildList {
             add("Daily average" to f.dur(p.average(match)))
             add("Sessions" to (p.sessions(match)?.toString() ?: na))
-            if (isYt) {
+            if (shorts) {
                 add("Shorts this week" to (s?.let { "≈${it.swipes}" } ?: na))
                 add("Time in Shorts" to (s?.let { f.dur(it.feedMs) } ?: na))
                 add("Other YouTube" to (s?.let { f.dur(p.ms(match) - it.feedMs - p.unclassifiedMs) } ?: na))
@@ -291,12 +293,12 @@ fun UsageScreen(m: Model, r: Ready, go: Go, what: String, from: LocalDate, whole
             Facts(listOf("Total" to f.dur(total)))
             Note("Android kept only a daily total for this date. Individual sessions are not available.")
         } else {
-            val ds = if (isYt) sel.shortsIn() else null
+            val ds = if (shorts) sel.shortsIn() else null
             val last = segs.maxOf { it.end }
             Facts(buildList {
                 add("Total" to f.dur(total))
                 add("Sessions" to "${segs.size}")
-                if (isYt) {
+                if (shorts) {
                     add("Shorts" to (ds?.let { "≈${it.swipes}" } ?: na))
                     add("Time in Shorts" to (ds?.let { f.dur(it.feedMs) } ?: na))
                 }
@@ -306,14 +308,14 @@ fun UsageScreen(m: Model, r: Ready, go: Go, what: String, from: LocalDate, whole
             Heading("Sessions")
             Group {
                 segs.forEach { g ->
-                    val sub = if (isYt) sel.shortsIn(listOf(g.range))?.let { "≈${it.swipes} Shorts" } ?: "Shorts not available" else stateText(g)
+                    val sub = if (shorts) sel.shortsIn(listOf(g.range))?.let { "≈${it.swipes} Shorts" } ?: "Shorts not available" else stateText(g)
                     row(
                         if (isGames) r.names.label(g.pkg) else span(g, sel, r), f.dur(g.end - g.start), if (isGames) "${span(g, sel, r)} · $sub" else sub, bold = isGames,
                     ) { session = sel to g }
                 }
             }
         }
-        if (isYt) {
+        if (shorts) {
             Note("Shorts are counted as swipes to another Short, so a replay adds nothing and a swipe does not mean the video was watched.")
             Button("How Shorts counting works", quiet = true) { go.page("shorts") }
         }
@@ -338,7 +340,7 @@ fun SessionSheet(d: Day, g: Seg, r: Ready, onClose: () -> Unit) = Sheet(r.names.
     Facts(listOf("Duration" to f.dur(g.end - g.start), "Recorded times" to span(g, d, r)))
     Spacer(Modifier.height(12.dp))
     Group {
-        if (g.pkg == YOUTUBE) {
+        if (SHORTS && g.pkg == YOUTUBE) {
             val s = d.shortsIn(listOf(g.range))
             val na = "Not available"
             row("Shorts", s?.let { "≈${it.swipes}" } ?: na)

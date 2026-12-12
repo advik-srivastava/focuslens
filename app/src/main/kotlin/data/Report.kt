@@ -1,5 +1,6 @@
 package com.crazifiedstudios.focuslens.data
 
+import com.crazifiedstudios.focuslens.system.SHORTS
 import com.crazifiedstudios.focuslens.domain.*
 import java.time.DayOfWeek
 import java.time.Instant
@@ -110,9 +111,9 @@ class Reports(private val repo: Repo, private val c: Compare, private val settin
     private fun shortsText(p: Period) = p.shorts?.let { "≈${it.swipes} · ${f.dur(it.feedMs)}" } ?: "Not available"
 
     private fun split(p: Period) = Section(
-        "", listOf(
+        "", listOfNotNull(
             Line("YouTube", f.dur(p.ms(yt)), open = YOUTUBE),
-            Line("Shorts", shortsText(p), if (p.shorts != null && p.unclassifiedMs > 0) "Only while Shorts counting was on" else ""),
+            Line("Shorts", shortsText(p), if (p.shorts != null && p.unclassifiedMs > 0) "Only while Shorts counting was on" else "").takeIf { SHORTS },
             Line("Gaming", f.dur(p.ms(n::isGame)), open = "gaming"),
             Line("Other apps", f.dur(p.ms(n::isOther))),
         ),

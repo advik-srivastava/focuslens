@@ -19,9 +19,16 @@ android {
         applicationId = "com.crazifiedstudios.focuslens"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         buildConfigField("String", "UPDATE_REPO", "\"advik-srivastava/focuslens\"")
+    }
+    // Play Protect blocks apps that declare an accessibility service when they are opened from a browser
+    // or chat app. Only the "shorts" edition declares one. Both are the same app with the same key.
+    flavorDimensions += "edition"
+    productFlavors {
+        create("standard") { dimension = "edition"; isDefault = true; buildConfigField("boolean", "SHORTS", "false") }
+        create("shorts") { dimension = "edition"; buildConfigField("boolean", "SHORTS", "true") }
     }
     signingConfigs {
         if (signing.isNotEmpty()) create("release") {

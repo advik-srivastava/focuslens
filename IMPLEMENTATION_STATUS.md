@@ -1,6 +1,6 @@
 # Implementation status
 
-Version 1.0.0, 12 December 2026.
+Version 1.0.1, 12 December 2026.
 
 | Area | Status |
 |---|---|
@@ -11,7 +11,7 @@ Version 1.0.0, 12 December 2026.
 | CSV and YouTube history import | Built, automated tests pass |
 | PDF export | Built, output not checked |
 | Setup, parent PIN, recovery code | Built, automated tests pass; setup not walked through on a phone |
-| Shorts counting | Built as an estimate. **Detection not confirmed on a phone** |
+| Shorts counting | Separate edition. Built as an estimate. **Detection not confirmed on a phone** |
 | Uninstall protection | Built. "Warn first" is the family's choice. Not tested on a phone |
 | Updates from GitHub | Built. Reading releases is tested; installing is not |
 | Signed APK | Built and signature verified |
@@ -26,4 +26,4 @@ Version 1.0.0, 12 December 2026.
 
 1. Install on the child's phone and work through the phone checks in the test plan.
 2. Measure Shorts counting against 50 real swipes. Adjust or turn it off based on the result.
-3. Confirm one real update from 1.0.0 to 1.0.1.
+3. Confirm one real update to the next version.

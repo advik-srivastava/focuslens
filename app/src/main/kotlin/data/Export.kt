@@ -1,5 +1,6 @@
 package com.crazifiedstudios.focuslens.data
 
+import com.crazifiedstudios.focuslens.system.SHORTS
 import android.content.Context
 import android.content.Intent
 import android.graphics.Paint
@@ -90,7 +91,7 @@ class Export(private val context: Context) {
             if (s.note.isNotEmpty()) wrap(s.note, grey)
         }
         y += 10
-        wrap("Time is how long an app was open on screen. Shorts counts (≈) are estimates of swipes.", grey)
+        wrap("Time is how long an app was open on screen." + if (SHORTS) " Shorts counts (≈) are estimates of swipes." else "", grey)
         doc.finishPage(page)
         file(report, "pdf").also { f -> f.outputStream().use(doc::writeTo); doc.close() }
     }
