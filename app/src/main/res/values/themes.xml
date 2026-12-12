@@ -1,0 +1,7 @@
+<resources>
+    <color name="brand">#0B57C2</color>
+    <color name="window">#F2F2F7</color>
+    <style name="FocusLens" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+    </style>
+</resources>

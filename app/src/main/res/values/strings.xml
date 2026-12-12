@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FocusLens</string>
+    <string name="shorts_service">FocusLens Shorts counting</string>
+    <string name="shorts_about">Estimates how many YouTube Shorts were swiped. It receives events only from the YouTube app, and checks only whether the Shorts player is open and when it moves to another Short. It never reads titles, comments, searches, messages or typing.</string>
+    <string name="admin_about">Shows a warning before FocusLens can be removed. FocusLens uses no other device admin powers.</string>
+    <string name="admin_warning">FocusLens keeps this phone’s screen time records. Ask a parent first. Removing it deletes every record.</string>
+</resources>
